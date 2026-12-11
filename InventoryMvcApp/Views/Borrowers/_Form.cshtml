@@ -1,0 +1,16 @@
+@model Borrower
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="FullName" class="form-label"></label>
+    <input asp-for="FullName" class="form-control" />
+    <span asp-validation-for="FullName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="IdNumber" class="form-label"></label>
+    <input asp-for="IdNumber" class="form-control"
+           placeholder="2023-00123-MN-0" />
+    <span asp-validation-for="IdNumber" class="text-danger"></span>
+</div>
