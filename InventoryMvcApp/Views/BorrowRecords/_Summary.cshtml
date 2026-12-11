@@ -1,0 +1,26 @@
+@model BorrowRecord
+
+<dl class="row">
+    <dt class="col-sm-4">Borrower</dt>
+    <dd class="col-sm-8">
+        @Model.Borrower?.FullName (@Model.Borrower?.IdNumber)
+    </dd>
+
+    <dt class="col-sm-4">Equipment</dt>
+    <dd class="col-sm-8">
+        @Model.Equipment?.AssetTag - @Model.Equipment?.ItemName
+    </dd>
+
+    <dt class="col-sm-4">Quantity</dt>
+    <dd class="col-sm-8">@Model.Quantity</dd>
+
+    <dt class="col-sm-4">Borrow Date</dt>
+    <dd class="col-sm-8">
+        @Model.BorrowDate.ToString("MMM d, yyyy")
+    </dd>
+
+    <dt class="col-sm-4">Status</dt>
+    <dd class="col-sm-8">
+        <partial name="_BorrowBadge" model="Model.IsReturned" />
+    </dd>
+</dl>

@@ -1,0 +1,73 @@
+@model Equipment
+@{
+    var categories = (SelectList)ViewData["Categories"]!;
+}
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+@if (!categories.Any())
+{
+    <div class="alert alert-info">
+        No categories yet.
+        <a asp-controller="Categories" asp-action="Create">Add a category</a> first.
+    </div>
+}
+
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <label asp-for="AssetTag" class="form-label"></label>
+        <input asp-for="AssetTag" class="form-control" placeholder="LAB-PC-001" />
+        <span asp-validation-for="AssetTag" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-8">
+        <label asp-for="ItemName" class="form-label"></label>
+        <input asp-for="ItemName" class="form-control" />
+        <span asp-validation-for="ItemName" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Brand" class="form-label"></label>
+        <input asp-for="Brand" class="form-control" />
+        <span asp-validation-for="Brand" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" asp-items="categories" class="form-select">
+            <option value="0">-- Select category --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="UnitCost" class="form-label"></label>
+        <input asp-for="UnitCost" type="number" step="0.01" min="0" class="form-control" />
+        <span asp-validation-for="UnitCost" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="TotalQuantity" class="form-label"></label>
+        <input asp-for="TotalQuantity" class="form-control" />
+        <span asp-validation-for="TotalQuantity" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="AvailableStock" class="form-label"></label>
+        <input asp-for="AvailableStock" class="form-control" />
+        <span asp-validation-for="AvailableStock" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="DateAcquired" class="form-label"></label>
+        <input asp-for="DateAcquired" class="form-control" />
+        <span asp-validation-for="DateAcquired" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <div class="form-check">
+            <input asp-for="IsOperational" class="form-check-input" />
+            <label asp-for="IsOperational" class="form-check-label"></label>
+        </div>
+    </div>
+</div>

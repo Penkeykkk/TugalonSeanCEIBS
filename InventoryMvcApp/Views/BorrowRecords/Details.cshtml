@@ -1,0 +1,19 @@
+@model BorrowRecord
+@{
+    ViewData["Title"] = "Borrow Record";
+}
+
+<div class="card shadow-sm mx-auto" style="max-width: 640px;">
+    <div class="card-header bg-dark text-white">
+        <h1 class="h4 mb-0">Borrow Record</h1>
+    </div>
+
+    <div class="card-body">
+        <partial name="_Summary" />
+
+        <a class="btn btn-primary"
+           asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+
+        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+    </div>
+</div>

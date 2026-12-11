@@ -1,0 +1,76 @@
+@model Equipment
+@{
+    ViewData["Title"] = "Equipment Details";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h1 class="h4 mb-0">@Model.AssetTag - @Model.ItemName</h1>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Brand</dt>
+            <dd class="col-sm-9">@Model.Brand</dd>
+
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">@Model.Category?.Name</dd>
+
+            <dt class="col-sm-3">Unit Cost</dt>
+            <dd class="col-sm-9">@Model.UnitCost.ToString("₱#,##0.00")</dd>
+
+            <dt class="col-sm-3">Total Quantity</dt>
+            <dd class="col-sm-9">@Model.TotalQuantity</dd>
+
+            <dt class="col-sm-3">Available Stock</dt>
+            <dd class="col-sm-9">
+                <partial name="_StockBadge" model="Model.AvailableStock" />
+            </dd>
+
+            <dt class="col-sm-3">Date Acquired</dt>
+            <dd class="col-sm-9">@Model.DateAcquired.ToString("MMM d, yyyy")</dd>
+
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">
+                <partial name="_OperationalBadge" model="Model.IsOperational" />
+            </dd>
+        </dl>
+
+        <h2 class="h6">Borrowing history</h2>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Borrower</th>
+                        <th class="text-end">Qty</th>
+                        <th>Borrow Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model.BorrowRecords.OrderByDescending(r => r.BorrowDate))
+                    {
+                        <tr>
+                            <td>@record.Borrower?.FullName</td>
+                            <td class="text-end">@record.Quantity</td>
+                            <td>@record.BorrowDate.ToString("MMM d, yyyy")</td>
+                            <td>
+                                <partial name="_BorrowBadge" model="record.IsReturned" />
+                            </td>
+                        </tr>
+                    }
+
+                    @if (Model.BorrowRecords.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">No records.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+@model Equipment
+@{
+    ViewData["Title"] = "Delete Equipment";
+    var active = Model.BorrowRecords.Count(r => !r.IsReturned);
+}
+
+<div class="card shadow-sm mx-auto" style="max-width: 540px;">
+    <div class="card-header bg-danger text-white">
+        <h1 class="h4 mb-0">Delete Equipment</h1>
+    </div>
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        @if (active > 0)
+        {
+            <div class="alert alert-warning">
+                <strong>@Model.AssetTag</strong> cannot be deleted:
+                @active borrow record(s) are not yet returned.
+            </div>
+        }
+        else
+        {
+            <p>
+                Delete <strong>@Model.AssetTag - @Model.ItemName</strong>
+                (@Model.Category?.Name)?
+            </p>
+
+            @if (Model.BorrowRecords.Count > 0)
+            {
+                <div class="alert alert-warning">
+                    @Model.BorrowRecords.Count returned record(s) for this item
+                    will also be deleted.
+                </div>
+            }
+        }
+
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger" disabled="@(active > 0)">
+                Delete
+            </button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>
