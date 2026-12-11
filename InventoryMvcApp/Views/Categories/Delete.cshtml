@@ -1,0 +1,33 @@
+@model Category
+@{
+    ViewData["Title"] = "Delete Category";
+    var blocked = Model.Equipments.Count > 0;
+}
+
+<div class="card shadow-sm mx-auto" style="max-width: 540px;">
+    <div class="card-header bg-danger text-white">
+        <h1 class="h4 mb-0">Delete Category</h1>
+    </div>
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        @if (blocked)
+        {
+            <div class="alert alert-warning">
+                <strong>@Model.Name</strong> cannot be deleted:
+                it still has @Model.Equipments.Count equipment item(s).
+            </div>
+        }
+        else
+        {
+            <p>Delete the category <strong>@Model.Name</strong>?</p>
+        }
+
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger" disabled="@blocked">
+                Delete
+            </button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>
