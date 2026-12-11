@@ -1,0 +1,2 @@
+@model int
+<span class="badge rounded-pill @(Model == 0 ? "bg-secondary" : Model <= 2 ? "bg-warning text-dark" : "bg-light text-dark border")">@Model</span>

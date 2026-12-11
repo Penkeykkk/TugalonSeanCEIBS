@@ -1,8 +1,27 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1 class="mb-1">Campus Equipment Inventory &amp; Borrowing</h1>
+<p class="text-muted">Start by adding a category, then equipment and borrowers, then record a borrow.</p>
+
+<div class="row row-cols-1 row-cols-md-4 g-3">
+    @foreach (var (title, controller, text) in new[]
+    {
+        ("Categories", "Categories", "Classify equipment."),
+        ("Equipment", "Equipments", "Track assets and stock."),
+        ("Borrowers", "Borrowers", "Register students and faculty."),
+        ("Borrow Records", "BorrowRecords", "Lend and return items.")
+    })
+    {
+        <div class="col">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title">@title</h2>
+                    <p class="card-text">@text</p>
+                    <a class="btn btn-primary" asp-controller="@controller" asp-action="Index">Open</a>
+                </div>
+            </div>
+        </div>
+    }
 </div>
